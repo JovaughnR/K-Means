@@ -36,7 +36,6 @@ pip install numpy matplotlib
 import numpy as np
 from kmeans import KMeans
 
-np.random.seed(0)          # starting centroids are random, so fix the seed for repeatable results
 
 X = np.array([
    [ 1,  2],
@@ -51,13 +50,14 @@ X = np.array([
 n_samples, n_features = X.shape
 
 model = KMeans(K=2, n_samples=n_samples)
-model.fit()
+model.fit(X)
 
 print(model.centroids)
 print(model.assignments)
 print(model.wcss())
 
-model.visualize_clusters()
+model.elbow_plot(nk=5)
+model.cluster_plot()
 ```
 
 Output:
@@ -93,6 +93,7 @@ The two groups are found correctly: the three points near the origin and the fou
 | `wcss()`                       | Within-cluster sum of squares of the current clustering         |
 | `best_wcss(X, K, restarts=10)` | Runs multiple random initialisations and returns the lowest.    |
 | `cluster_plot(figsize=(8, 4))` | Scatter plot of the clusters and centroids (first two features) |
+| `elbow_plot(figsize=(8, 4))`   | wcss plot with different values for K                           |
 
 ## How it works
 
@@ -168,14 +169,13 @@ print_best_wcss()
 
 For the demo data:
 
-| K                | WCSS    |
-| ---------------- | ------- |
-| 1                | 130.857 |
-| 2                | 9.667   |
-| 3                | 4.667   |
-| 4                | 3.0     |
-| 5                | 1.0     |
-| ---------------- |
+| K   | WCSS    |
+| --- | ------- |
+| 1   | 130.857 |
+| 2   | 9.667   |
+| 3   | 4.667   |
+| 4   | 3.0     |
+| 5   | 1.0     |
 
 The big drop is from 1 to 2 clusters and the curve flattens after that, so `K = 2` is the elbow. With only 7 points this is just an illustration.
 
